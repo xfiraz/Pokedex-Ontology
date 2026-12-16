@@ -245,6 +245,7 @@ situations), and the ontology passes the HermiT reasoner as consistent.
 ## Authors
 
 **Firaz Kilic** — University of Bremen
+
 **Dr. Michaela Kümpel** — University of Bremen
 
 ## Credits & notes
