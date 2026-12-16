@@ -1,0 +1,565 @@
+# 01_tbox.ttl -- handgebaute Protege-TBox: Klassen, Properties, OWL-Restriktionen,
+
+@prefix : <http://www.uni-bremen.de/akr/pokedex#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.uni-bremen.de/akr/pokedex> a owl:Ontology ;
+    rdfs:label "Pokémon Pokédex Ontology"@en ;
+    dc:creator "Firaz Kilic",
+        "Prakhar Rajput" ;
+    dc:date "2026-06-03" ;
+    dc:source "Pokémon Database (https://pokemondb.net/pokedex/all) - cross-reference for Pokémon stats and typings",
+        "Pokémon Database (https://pokemondb.net/type) - canonical reference for the type effectiveness matrix",
+        "Triply Academy Pokémon dataset (https://triplydb.com/academy/pokemon) - primary source for Pokémon individuals and stats" ;
+    rdfs:comment "An ontology representing Pokémon, their types, moves, abilities and type effectiveness. Designed to back a roguelike-style battle game in which the player builds a team and SPARQL queries determine the best matchup against each opponent. The schema covers all 18 elemental types with the full Gen 6+ effectiveness matrix. Pokémon individuals are imported from the Triply Academy Pokémon dataset via a SPARQL CONSTRUCT query (scope: Gen 1-3, national #1-386)."@en ;
+    owl:versionIRI <http://www.uni-bremen.de/akr/pokedex/0.2> .
+
+:BugPokemon a owl:Class ;
+    rdfs:label "Bug Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Bug ;
+                        owl:onProperty :hasType ] ) ] .
+
+:DarkPokemon a owl:Class ;
+    rdfs:label "Dark Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Dark ;
+                        owl:onProperty :hasType ] ) ] .
+
+:DragonPokemon a owl:Class ;
+    rdfs:label "Dragon Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Dragon ;
+                        owl:onProperty :hasType ] ) ] .
+
+:ElectricPokemon a owl:Class ;
+    rdfs:label "Electric Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Electric ;
+                        owl:onProperty :hasType ] ) ] .
+
+:FairyPokemon a owl:Class ;
+    rdfs:label "Fairy Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Fairy ;
+                        owl:onProperty :hasType ] ) ] .
+
+:FightingPokemon a owl:Class ;
+    rdfs:label "Fighting Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Fighting ;
+                        owl:onProperty :hasType ] ) ] .
+
+:FirePokemon a owl:Class ;
+    rdfs:label "Fire Pokémon"@en ;
+    rdfs:comment "Defined class: any Pokémon with Fire as one of its types. Classified by the reasoner."@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Fire ;
+                        owl:onProperty :hasType ] ) ] .
+
+:FlyingPokemon a owl:Class ;
+    rdfs:label "Flying Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Flying ;
+                        owl:onProperty :hasType ] ) ] .
+
+:Friendship a :EvolutionMethod,
+        owl:NamedIndividual ;
+    rdfs:label "Friendship"@en .
+
+:GenerationI a :Generation,
+        owl:NamedIndividual ;
+    rdfs:label "Generation I"@en ;
+    rdfs:comment "Red, Blue, Yellow era. National #1-151."@en .
+
+:GenerationII a :Generation,
+        owl:NamedIndividual ;
+    rdfs:label "Generation II"@en ;
+    rdfs:comment "Gold, Silver, Crystal era. National #152-251."@en .
+
+:GenerationIII a :Generation,
+        owl:NamedIndividual ;
+    rdfs:label "Generation III"@en ;
+    rdfs:comment "Ruby, Sapphire, Emerald era. National #252-386."@en .
+
+:GhostPokemon a owl:Class ;
+    rdfs:label "Ghost Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Ghost ;
+                        owl:onProperty :hasType ] ) ] .
+
+:GrassPokemon a owl:Class ;
+    rdfs:label "Grass Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Grass ;
+                        owl:onProperty :hasType ] ) ] .
+
+:GroundPokemon a owl:Class ;
+    rdfs:label "Ground Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Ground ;
+                        owl:onProperty :hasType ] ) ] .
+
+:Hoenn a :Region,
+        owl:NamedIndividual ;
+    rdfs:label "Hoenn"@en ;
+    rdfs:comment "Region of Generation III."@en .
+
+:IcePokemon a owl:Class ;
+    rdfs:label "Ice Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Ice ;
+                        owl:onProperty :hasType ] ) ] .
+
+:Johto a :Region,
+        owl:NamedIndividual ;
+    rdfs:label "Johto"@en ;
+    rdfs:comment "Region of Generation II."@en .
+
+:Kanto a :Region,
+        owl:NamedIndividual ;
+    rdfs:label "Kanto"@en ;
+    rdfs:comment "Region of Generation I."@en .
+
+:LegendaryPokemon a owl:Class ;
+    rdfs:label "Legendary Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Legendary ;
+                        owl:onProperty :belongsToCategory ] ) ] .
+
+:LevelUp a :EvolutionMethod,
+        owl:NamedIndividual ;
+    rdfs:label "Level Up"@en .
+
+:Mythical a :Category,
+        owl:NamedIndividual ;
+    rdfs:label "Mythical"@en .
+
+:NormalPokemon a owl:Class ;
+    rdfs:label "Normal Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Normal ;
+                        owl:onProperty :hasType ] ) ] .
+
+:PhysicalMove a owl:Class ;
+    rdfs:label "Physical Move"@en ;
+    rdfs:subClassOf :Move ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Move [ a owl:Restriction ;
+                        owl:hasValue :Physical ;
+                        owl:onProperty :hasMoveCategory ] ) ] .
+
+:PoisonPokemon a owl:Class ;
+    rdfs:label "Poison Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Poison ;
+                        owl:onProperty :hasType ] ) ] .
+
+:PsychicPokemon a owl:Class ;
+    rdfs:label "Psychic Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Psychic ;
+                        owl:onProperty :hasType ] ) ] .
+
+:RockPokemon a owl:Class ;
+    rdfs:label "Rock Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Rock ;
+                        owl:onProperty :hasType ] ) ] .
+
+:SpecialMove a owl:Class ;
+    rdfs:label "Special Move"@en ;
+    rdfs:subClassOf :Move ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Move [ a owl:Restriction ;
+                        owl:hasValue :Special ;
+                        owl:onProperty :hasMoveCategory ] ) ] .
+
+:StarterPokemon a owl:Class ;
+    rdfs:label "Starter Pokémon"@en ;
+    rdfs:comment "Defined class: a Pokémon that is available as a starter choice in the game."@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Starter ;
+                        owl:onProperty :belongsToCategory ] ) ] .
+
+:StatusMove a owl:Class ;
+    rdfs:label "Status Move"@en ;
+    rdfs:subClassOf :Move ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Move [ a owl:Restriction ;
+                        owl:hasValue :Status ;
+                        owl:onProperty :hasMoveCategory ] ) ] .
+
+:SteelPokemon a owl:Class ;
+    rdfs:label "Steel Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Steel ;
+                        owl:onProperty :hasType ] ) ] .
+
+:Trade a :EvolutionMethod,
+        owl:NamedIndividual ;
+    rdfs:label "Trade"@en .
+
+:UseStone a :EvolutionMethod,
+        owl:NamedIndividual ;
+    rdfs:label "Use Stone"@en .
+
+:WaterPokemon a owl:Class ;
+    rdfs:label "Water Pokémon"@en ;
+    rdfs:subClassOf :Pokemon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Pokemon [ a owl:Restriction ;
+                        owl:hasValue :Water ;
+                        owl:onProperty :hasType ] ) ] .
+
+:accuracy a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "accuracy"@en ;
+    rdfs:domain :Move ;
+    rdfs:range xsd:integer .
+
+:baseAttack a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base attack"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:baseDefense a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base defense"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:baseExp a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base experience"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:baseHP a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base HP"@en ;
+    rdfs:comment "Base health points statistic."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:baseSpAtk a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base special attack"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:baseSpDef a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base special defense"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:baseSpeed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base speed"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:belongsToGeneration a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "belongs to generation"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Generation .
+
+:causesStatus a owl:ObjectProperty ;
+    rdfs:label "causes status"@en ;
+    rdfs:domain :Move ;
+    rdfs:range :StatusEffect .
+
+:colour a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "colour"@en ;
+    rdfs:comment "Primary colour classification of the Pokémon."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:string .
+
+:effectDescription a owl:DatatypeProperty ;
+    rdfs:label "effect description"@en ;
+    rdfs:domain :Move ;
+    rdfs:range xsd:string .
+
+:evolvesTo a owl:ObjectProperty ;
+    rdfs:label "evolves to"@en ;
+    rdfs:comment "Pre-evolution → post-evolution. Inverse of :evolvesFrom."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Pokemon ;
+    owl:inverseOf :evolvesFrom .
+
+:happiness a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "base happiness"@en ;
+    rdfs:comment "Base friendship/happiness value, used for friendship-based evolutions."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:hasAbility a owl:ObjectProperty ;
+    rdfs:label "has ability"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Ability .
+
+:hasEvolutionMethod a owl:ObjectProperty ;
+    rdfs:label "has evolution method"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :EvolutionMethod .
+
+:hasMove a owl:ObjectProperty ;
+    rdfs:label "has move"@en ;
+    rdfs:comment "Relates a Pokémon to a move it knows."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Move .
+
+:hasMoveType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has move type"@en ;
+    rdfs:comment "Every move has exactly one elemental type, which determines its effectiveness."@en ;
+    rdfs:domain :Move ;
+    rdfs:range :Type .
+
+:hasNoEffectOn a owl:ObjectProperty ;
+    rdfs:label "has no effect on"@en ;
+    rdfs:comment "Deals 0× damage (immunity)."@en ;
+    rdfs:domain :Type ;
+    rdfs:range :Type .
+
+:hasSpecies a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has species"@en ;
+    rdfs:comment "Every Pokémon has exactly one species classification."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Species .
+
+:height a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "height"@en ;
+    rdfs:comment "Height in metres (or comparable unit from source)."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:decimal .
+
+:isNotVeryEffectiveAgainst a owl:ObjectProperty ;
+    rdfs:label "is not very effective against"@en ;
+    rdfs:comment "Deals 0.5× damage."@en ;
+    rdfs:domain :Type ;
+    rdfs:range :Type .
+
+:isSuperEffectiveAgainst a owl:ObjectProperty ;
+    rdfs:label "is super effective against"@en ;
+    rdfs:comment "Deals 2× damage. Note: not symmetric. E.g. Ground is super effective against Fire, but Fire is not super effective against Ground."@en ;
+    rdfs:domain :Type ;
+    rdfs:range :Type .
+
+:nationalNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "national Pokédex number"@en ;
+    rdfs:comment "Unique identifier in the National Pokédex (1-1025+)."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:originatesFromRegion a owl:ObjectProperty ;
+    rdfs:label "originates from region"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Region .
+
+:ownsPokemon a owl:ObjectProperty ;
+    rdfs:label "owns Pokémon"@en ;
+    rdfs:comment "Connects a trainer to the Pokémon in their team."@en ;
+    rdfs:domain :Trainer ;
+    rdfs:range :Pokemon .
+
+:power a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "power"@en ;
+    rdfs:domain :Move ;
+    rdfs:range xsd:integer .
+
+:pp a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "PP"@en ;
+    rdfs:domain :Move ;
+    rdfs:range xsd:integer .
+
+:rareness a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "capture rate"@en ;
+    rdfs:comment "Capture rate (rareness). Higher = easier to catch."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:integer .
+
+:usesItem a owl:ObjectProperty ;
+    rdfs:label "uses item"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Item .
+
+:weight a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "weight"@en ;
+    rdfs:comment "Weight in kilograms (or comparable unit from source)."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range xsd:decimal .
+
+:Item a owl:Class ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "An in-game item that can be used by or on a Pokémon."@en .
+
+:Legendary a :Category,
+        owl:NamedIndividual ;
+    rdfs:label "Legendary"@en .
+
+:Physical a :MoveCategory,
+        owl:NamedIndividual ;
+    rdfs:label "Physical"@en .
+
+:Special a :MoveCategory,
+        owl:NamedIndividual ;
+    rdfs:label "Special"@en .
+
+:Species a owl:Class ;
+    rdfs:label "Species"@en ;
+    rdfs:comment "The species classification of a Pokémon (e.g. Mouse Pokémon, Flame Pokémon)."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:Starter a :Category,
+        owl:NamedIndividual ;
+    rdfs:label "Starter"@en .
+
+:Status a :MoveCategory,
+        owl:NamedIndividual ;
+    rdfs:label "Status"@en .
+
+:StatusEffect a owl:Class ;
+    rdfs:label "Status Effect"@en ;
+    rdfs:comment "A combat state a Pokémon can be in (e.g. Poisoned, Paralysed, Burned)."@en .
+
+:Trainer a owl:Class ;
+    rdfs:label "Trainer"@en ;
+    rdfs:comment "A trainer who owns and battles with Pokémon. The player and all opponents are trainers."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent> .
+
+:evolvesFrom a owl:ObjectProperty ;
+    rdfs:label "evolves from"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Pokemon .
+
+:Ability a owl:Class ;
+    rdfs:label "Ability"@en ;
+    rdfs:comment "A passive characteristic of a Pokémon (e.g. Blaze, Static). Modelled as a dispositional concept that affects battle outcomes."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:belongsToCategory a owl:ObjectProperty ;
+    rdfs:label "belongs to category"@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Category .
+
+:hasMoveCategory a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has move category"@en ;
+    rdfs:domain :Move ;
+    rdfs:range :MoveCategory .
+
+:Category a owl:Class ;
+    rdfs:label "Category"@en ;
+    rdfs:comment "A categorisation of Pokémon by role (Starter, Legendary, Mythical, ...)."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:Generation a owl:Class ;
+    rdfs:label "Generation"@en ;
+    rdfs:comment "A Pokémon generation, grouping Pokémon by their game release era."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:MoveCategory a owl:Class ;
+    rdfs:label "Move Category"@en ;
+    rdfs:comment "The damage category of a move: Physical, Special, or Status."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:comment "A geographical region (e.g. Kanto, Johto, Hoenn) where Pokémon originate."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalPlace> .
+
+:EvolutionMethod a owl:Class ;
+    rdfs:label "Evolution Method"@en ;
+    rdfs:comment "The method by which a Pokémon evolves (e.g. LevelUp, Stone, Trade, Friendship)."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:Type a owl:Class ;
+    rdfs:label "Type"@en ;
+    rdfs:comment "An elemental type (Fire, Water, Electric, ...). Types determine effectiveness in combat. A type is a classifier, not a physical thing."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept> .
+
+:Move a owl:Class ;
+    rdfs:label "Move"@en ;
+    rdfs:comment "A combat action performed by a Pokémon. Moves are intentional acts with effects."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action> .
+
+:hasType a owl:ObjectProperty ;
+    rdfs:label "has type"@en ;
+    rdfs:comment "Relates a Pokémon to one of its (1 or 2) elemental types."@en ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Type .
+
+:Pokemon a owl:Class ;
+    rdfs:label "Pokémon"@en ;
+    rdfs:comment "A Pokémon creature. Pokémon perform intentional actions (moves) in battle."@en ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent> .
+
+#######################################################################
+# DISJOINTNESS AXIOMS
+# Without these, a reasoner cannot detect modelling errors such as one
+# IRI being asserted as both a Move and a Type -- exactly the collision
+# (:Psychic) that made an earlier version of this ontology inconsistent.
+# Declaring the top-level domain categories pairwise disjoint turns that
+# class of error into an immediately visible inconsistency.
+#######################################################################
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Pokemon :Move :Type :Ability :Generation :Category
+                  :MoveCategory :EvolutionMethod :Region :Species
+                  :Item :StatusEffect :Trainer :LearnedMove ) .
+

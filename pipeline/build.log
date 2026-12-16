@@ -1,0 +1,29 @@
+==================================================================
+Building ontology by successive graph union
+==================================================================
+  + 01_tbox.ttl                     622 triples  → total    622  (TBox (classes + properties))
+  + 00_declarations_extra.ttl        26 triples  → total    648  (Additional property/class declarations)
+  + 08_type_effectiveness.ttl       174 triples  → total    822  (Type individuals + effectiveness matrix (scraper))
+  + 02_triplydb_abox.ttl           6733 triples  → total   7555  (Pokémon ABox (TriplyDB CONSTRUCT))
+  ✓ orphan check passed for 03_categories.ttl
+  + 03_categories.ttl                30 triples  → total   7585  (Starter / Legendary categories)
+  ✓ orphan check passed for 04_evolutions.ttl
+  + 04_evolutions.ttl               547 triples  → total   8132  (Evolution chains (scraper))
+  ✓ orphan check passed for 05_abilities.ttl
+  + 05_abilities.ttl               1267 triples  → total   9399  (Abilities (scraper))
+  ✓ orphan check passed for 06_moves.ttl
+  + 06_moves.ttl                   6325 triples  → total  15724  (Move definitions (scraper))
+  ✓ orphan check passed for 07_movesets.ttl
+  + 07_movesets.ttl               15788 triples  → total  31512  (Gen-3 learnsets (scraper))
+------------------------------------------------------------------
+  = 3673 :hasMove triples derived from learnsMove/ofMove
+------------------------------------------------------------------
+FINAL: 35185 triples
+  Pokémon:     386
+  Moves:       864
+  Types:       18
+  Abilities:   151
+  LearnedMove: 3947
+  Move∩Type collisions: 0 (OK)
+
+Written: akr_ontology_final.ttl / .rdf (repository root)

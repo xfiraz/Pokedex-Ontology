@@ -1,0 +1,69 @@
+# CONSTRUCT-Query gegen das Triply-Academy-Pokemon-Dataset
+# ========================================================
+# Endpoint:  https://api.triplydb.com/datasets/academy/pokemon/services/pokemon/sparql
+# Dataset:   https://triplydb.com/academy/pokemon
+# Ausgabe:   02_triplydb_abox.ttl  (6733 Triples, 386 Pokemon, National-Nr. 1-386)
+#
+# IRI-Template (der Instance-Matching-Kern des Projekts):
+#   Quell-IRI  .../id/pokemon/<slug>   ->  Ziel-IRI  pokedex:<Slug mit grossem Anfangsbuchstaben>
+#   Beispiele: bulbasaur -> :Bulbasaur | mr.-mime -> :Mr.-mime | farfetch'd -> :Farfetch'd
+#   Analog fuer Typen: .../id/type/grass -> :Grass
+#   Das Label kommt unveraendert aus der Quelle (bei Mr. Mime weicht es vom IRI ab:
+#   IRI :Mr.-mime, Label "Mr. mime").
+#
+# Property-Mapping Quelle -> Ziel:
+#   voc:length -> :height   (die restlichen Namen sind identisch)
+#
+# WICHTIG: voc:happiness und voc:rareness muessen mit abgefragt werden -- ohne sie
+# fehlen 772 Triples (2 x 386) gegenueber der Original-ABox.
+
+PREFIX voc:  <https://triplydb.com/academy/pokemon/vocab/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX :     <http://www.uni-bremen.de/akr/pokedex#>
+
+CONSTRUCT {
+  ?iri a :Pokemon, owl:NamedIndividual ;
+       rdfs:label      ?label ;
+       :nationalNumber ?nat ;
+       :baseHP         ?bHP ;
+       :baseAttack     ?bAtk ;
+       :baseDefense    ?bDef ;
+       :baseSpAtk      ?bSpAtk ;
+       :baseSpDef      ?bSpDef ;
+       :baseSpeed      ?bSpeed ;
+       :baseExp        ?bExp ;
+       :colour         ?colour ;
+       :happiness      ?happiness ;
+       :rareness       ?rareness ;
+       :height         ?length ;
+       :weight         ?weight ;
+       :hasType        ?typeIri .
+}
+WHERE {
+  ?p voc:nationalNumber ?nat ;
+     rdfs:label         ?label ;
+     voc:baseHP         ?bHP ;
+     voc:baseAttack     ?bAtk ;
+     voc:baseDefense    ?bDef ;
+     voc:baseSpAtk      ?bSpAtk ;
+     voc:baseSpDef      ?bSpDef ;
+     voc:baseSpeed      ?bSpeed ;
+     voc:baseExp        ?bExp ;
+     voc:colour         ?colour ;
+     voc:happiness      ?happiness ;
+     voc:rareness       ?rareness ;
+     voc:length         ?length ;
+     voc:weight         ?weight ;
+     voc:type           ?srcType .
+
+  FILTER(?nat <= 386)
+
+  BIND(REPLACE(STR(?p), "^.*/", "") AS ?slug)
+  BIND(IRI(CONCAT("http://www.uni-bremen.de/akr/pokedex#",
+       UCASE(SUBSTR(?slug, 1, 1)), SUBSTR(?slug, 2))) AS ?iri)
+
+  BIND(REPLACE(STR(?srcType), "^.*/", "") AS ?tslug)
+  BIND(IRI(CONCAT("http://www.uni-bremen.de/akr/pokedex#",
+       UCASE(SUBSTR(?tslug, 1, 1)), SUBSTR(?tslug, 2))) AS ?typeIri)
+}

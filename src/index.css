@@ -1,0 +1,533 @@
+/* ============================================================
+   POKEDEX ROGUELIKE — Game Boy Advance Battle Aesthetic
+   Inspired by Pokemon Ruby / Sapphire / Emerald (Gen 3)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  /* ---- Core Pokemon palette ---- */
+  --red:        #EE1515;
+  --red-dark:   #B30E0E;
+  --yellow:     #FFCB05;
+  --gold:       #DAA520;
+  --blue:       #2A75BB;
+  --blue-dark:  #1A3D7C;
+
+  /* ---- GBA battle UI ---- */
+  --box-cream:  #F8F8E8;   /* HP box background */
+  --box-border: #384860;   /* dark navy box outline */
+  --box-shadow: #A8B0C0;   /* inner shadow line */
+  --text-dark:  #384860;   /* text inside cream boxes */
+
+  /* ---- HP bar segments ---- */
+  --hp-green:   #58D858;
+  --hp-yellow:  #F8D030;
+  --hp-red:     #F85838;
+  --hp-track:   #607890;
+
+  /* ---- Battle scene ---- */
+  --sky-top:    #6DB4E8;
+  --sky-bot:    #B8E4F8;
+  --grass:      #78C850;
+  --grass-dark: #588838;
+  --platform:   #C8A860;
+  --platform-2: #B09048;
+
+  /* ---- Menu / navigation ---- */
+  --menu-navy:  #0B1B3A;
+  --menu-panel: #14264d;
+  --paper:      #F5F7FB;
+  --white:      #FFFFFF;
+  --ink:        #1A1A2E;
+  --gray:       #6B7A99;
+
+  /* ---- Type colors ---- */
+  --type-fire: #F08030;  --type-water: #6890F0;  --type-grass: #78C850;
+  --type-electric: #F8D030; --type-ice: #98D8D8; --type-fighting: #C03028;
+  --type-poison: #A040A0; --type-ground: #E0C068; --type-flying: #A890F0;
+  --type-psychic: #F85888; --type-bug: #A8B820; --type-rock: #B8A038;
+  --type-ghost: #705898; --type-dragon: #7038F8; --type-dark: #705848;
+  --type-steel: #B8B8D0; --type-normal: #A8A878; --type-fairy: #EE99AC;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--menu-navy);
+  color: var(--white);
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+}
+
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ---- Fonts ---- */
+.pixel { font-family: 'Press Start 2P', monospace; }
+.mono  { font-family: 'VT323', monospace; }
+
+/* ============================================================
+   GENERIC SCREEN (menu screens: start, team, win, lose)
+   ============================================================ */
+.screen {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #16305e 0%, var(--menu-navy) 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Faint pokeball watermark behind menu screens */
+.screen::before {
+  content: '';
+  position: absolute;
+  width: 480px; height: 480px;
+  border: 28px solid rgba(255,255,255,0.03);
+  border-radius: 50%;
+  top: -140px; right: -140px;
+  pointer-events: none;
+}
+.screen::after {
+  content: '';
+  position: absolute;
+  width: 360px; height: 360px;
+  border: 22px solid rgba(255,255,255,0.03);
+  border-radius: 50%;
+  bottom: -120px; left: -120px;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 22px;
+  transition: transform 0.08s ease, filter 0.15s ease;
+  position: relative;
+}
+.btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  border-bottom: 4px solid var(--red-dark);
+  box-shadow: 0 0 0 3px var(--yellow), 0 0 0 5px var(--box-border);
+}
+.btn-secondary {
+  background: var(--blue);
+  color: #fff;
+  border-bottom: 4px solid var(--blue-dark);
+  box-shadow: 0 0 0 3px #fff3, 0 0 0 5px var(--box-border);
+}
+.btn-ghost {
+  background: var(--menu-panel);
+  color: #fff;
+  border: 2px solid #ffffff22;
+}
+.btn-disabled {
+  background: #33405c;
+  color: #ffffff44;
+  cursor: not-allowed;
+  border-bottom: 4px solid #26314a;
+}
+.btn-disabled:hover { filter: none; transform: none; }
+
+/* ============================================================
+   GBA HP BOX  (the signature element)
+   ============================================================ */
+.hpbox {
+  background: var(--box-cream);
+  border: 3px solid var(--box-border);
+  border-radius: 4px 12px 4px 12px;
+  padding: 8px 12px 10px;
+  box-shadow: inset -2px -2px 0 var(--box-shadow), 3px 3px 0 rgba(0,0,0,0.25);
+  color: var(--text-dark);
+  min-width: 220px;
+}
+.hpbox-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.hpbox-lv { font-size: 9px; color: #58607a; }
+
+/* HP label + track */
+.hp-row { display: flex; align-items: center; gap: 6px; }
+.hp-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  background: var(--box-border);
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+.hp-track {
+  flex: 1;
+  height: 9px;
+  background: var(--hp-track);
+  border: 2px solid var(--box-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.hp-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease, background-color 0.3s ease;
+}
+.hpbox-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  text-align: right;
+  margin-top: 4px;
+  color: var(--text-dark);
+}
+
+/* ============================================================
+   BATTLE SCENE
+   ============================================================ */
+.battle-scene {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  border: 4px solid var(--box-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 60%, var(--grass) 60%, var(--grass-dark) 100%);
+  box-shadow: 0 8px 0 rgba(0,0,0,0.3);
+}
+
+/* platforms */
+.platform {
+  position: absolute;
+  width: 190px; height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--platform) 0%, var(--platform-2) 70%, transparent 72%);
+}
+.platform-opp { top: 30%; right: 6%; }
+.platform-ply { bottom: 12%; left: 4%; }
+
+/* sprites */
+.sprite {
+  position: absolute;
+  image-rendering: pixelated;
+}
+.sprite-opp {
+  top: 12%; right: 12%;
+  width: 128px; height: 128px;
+  object-fit: contain;
+}
+.sprite-ply {
+  bottom: 16%; left: 10%;
+  width: 140px; height: 140px;
+  object-fit: contain;
+}
+
+/* HP box positions in scene */
+.hpbox-opp { position: absolute; top: 8%; left: 5%; }
+.hpbox-ply { position: absolute; bottom: 26%; right: 5%; }
+
+/* attack shake + flash */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.shake { animation: shake 0.4s ease; }
+
+@keyframes flash {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.flash { animation: flash 0.3s ease 2; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+.dmg-float {
+  position: absolute;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--red-dark);
+  animation: floatUp 1s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes faintDrop {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(60px); opacity: 0; }
+}
+.faint { animation: faintDrop 0.7s ease forwards; }
+
+/* wild appear */
+@keyframes slideInRight {
+  from { transform: translateX(80px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.appear { animation: slideInRight 0.5s ease; }
+
+/* ============================================================
+   MESSAGE BOX (below the scene)
+   ============================================================ */
+.msgbox {
+  width: 100%;
+  min-height: 96px;
+  margin-top: 0;
+  background: var(--box-cream);
+  border: 4px solid var(--box-border);
+  border-radius: 8px;
+  box-shadow: inset -3px -3px 0 var(--box-shadow), 0 4px 0 rgba(0,0,0,0.3);
+  padding: 14px 18px;
+  color: var(--text-dark);
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================================
+   MOVE MENU (2x2 grid)
+   ============================================================ */
+.move-menu {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.move-btn {
+  cursor: pointer;
+  border: 3px solid var(--box-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: var(--box-cream);
+  color: var(--text-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.08s ease, filter 0.12s ease;
+  box-shadow: inset -2px -2px 0 var(--box-shadow);
+}
+.move-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+.move-btn-name { font-family: 'Press Start 2P', monospace; font-size: 10px; }
+.move-btn-meta { text-align: right; font-family: 'VT323'; font-size: 18px; line-height: 1.1; }
+.move-btn-disabled { opacity: 0.45; cursor: not-allowed; }
+.move-btn-disabled:hover { filter: none; transform: none; }
+
+/* ============================================================
+   TYPE BADGE
+   ============================================================ */
+.type-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.35);
+  border: 1px solid rgba(0,0,0,0.25);
+}
+
+/* ============================================================
+   POKEMON PICKER CARD (menu screens)
+   ============================================================ */
+.pcard {
+  background: var(--menu-panel);
+  border: 3px solid #ffffff1a;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.pcard-click { cursor: pointer; }
+.pcard-click:hover { transform: translateY(-3px); border-color: var(--yellow); }
+.pcard-selected { border-color: var(--yellow); background: #1d3768; box-shadow: 0 0 0 2px var(--yellow); }
+.pcard-fainted { opacity: 0.4; }
+.pcard-name { font-family: 'Press Start 2P'; font-size: 10px; text-align: center; }
+.pcard-sprite { image-rendering: pixelated; }
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+.game-title {
+  font-family: 'Press Start 2P', monospace;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--blue-dark), 6px 6px 0 rgba(0,0,0,0.3);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Blinking "press start" style prompt */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0.25; } }
+.blink { animation: blink 1s steps(1) infinite; }
+
+/* Inputs */
+.pk-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 3px solid var(--box-border);
+  border-radius: 6px;
+  background: var(--box-cream);
+  color: var(--text-dark);
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  box-shadow: inset -2px -2px 0 var(--box-shadow);
+}
+.pk-input:focus { outline: 3px solid var(--yellow); }
+
+.pk-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #cdd7ee;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* round pill */
+.round-pill {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--menu-navy);
+  background: var(--yellow);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 2px solid var(--box-border);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+}
+
+/* Utility */
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; }
+.center { align-items: center; justify-content: center; }
+.gap8 { gap: 8px; } .gap12 { gap: 12px; } .gap16 { gap: 16px; } .gap24 { gap: 24px; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .sprite-opp { width: 90px; height: 90px; }
+  .sprite-ply { width: 100px; height: 100px; }
+  .hpbox { min-width: 150px; padding: 6px 8px; }
+  .hpbox-name { font-size: 9px; }
+  .msgbox { font-size: 20px; }
+  .move-btn-name { font-size: 8px; }
+}
+
+
+/* ============================================================
+   BATTLE SCREEN LAYOUT — scene left, controls right
+   Fits the viewport: no page scrolling during a battle.
+   ============================================================ */
+.battle-screen {
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 18px;
+  padding: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #16305e 0%, var(--menu-navy) 70%);
+}
+
+.battle-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.battle-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* The panel that holds the move menu / team picker */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.panel-label {
+  font-size: 10px;
+  color: #cdd7ee;
+}
+
+/* Moves stack vertically in the side panel (4 moves = 4 rows) */
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Team picker: 2 columns inside the side panel */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.team-grid .pcard { padding: 8px; gap: 5px; }
+.team-grid .pcard-name { font-size: 8px; }
+.team-grid .pcard-sprite { width: 52px; height: 52px; }
+
+/* Shorter viewports: shrink the scene so nothing is cut off */
+@media (max-height: 780px) {
+  .msgbox { min-height: 78px; font-size: 20px; padding: 10px 14px; }
+  .team-grid .pcard-sprite { width: 44px; height: 44px; }
+}
+
+/* Narrow screens: stack scene above controls, allow scrolling again */
+@media (max-width: 980px) {
+  .battle-screen {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+  .battle-left { justify-content: flex-start; }
+  .battle-right { justify-content: flex-start; }
+  .move-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+}

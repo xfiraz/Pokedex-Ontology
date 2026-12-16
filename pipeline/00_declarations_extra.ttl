@@ -1,0 +1,39 @@
+# 00_declarations_extra.ttl -- die 5 Schema-Elemente:
+# LearnedMove, learnsMove, ofMove, learnLevel, hasHiddenAbility.
+
+@prefix : <http://www.uni-bremen.de/akr/pokedex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:hasHiddenAbility a owl:ObjectProperty ;
+    rdfs:label "has hidden ability" ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :Ability ;
+    rdfs:subPropertyOf :hasAbility .
+
+:learnLevel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "learn level" ;
+    rdfs:comment "The Pokémon level at which a move is learned via level-up (Generation 3 / Emerald). A value of 0 or 1 indicates the move is known from the start." ;
+    rdfs:domain :LearnedMove ;
+    rdfs:range xsd:integer .
+
+:learnsMove a owl:ObjectProperty ;
+    rdfs:label "learns move" ;
+    rdfs:comment "Relates a Pokémon to a LearnedMove situation (level-up learnset, Gen 3 / Emerald)." ;
+    rdfs:domain :Pokemon ;
+    rdfs:range :LearnedMove .
+
+:ofMove a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "of move" ;
+    rdfs:comment "Relates a LearnedMove situation to the specific Move that is learned." ;
+    rdfs:domain :LearnedMove ;
+    rdfs:range :Move .
+
+:LearnedMove a owl:Class ;
+    rdfs:label "Learned Move" ;
+    rdfs:comment "Reification (DUL Descriptions-and-Situations pattern) of a Pokémon's level-up move learning event. A Situation that holds together a Pokémon, a specific Move, and the level at which it is learned (Generation 3 / Emerald)." ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation> .
+

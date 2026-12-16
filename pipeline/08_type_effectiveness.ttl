@@ -1,0 +1,196 @@
+@prefix : <http://www.uni-bremen.de/akr/pokedex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:Normal a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Normal"@en ;
+    :hasNoEffectOn :Ghost ;
+    :isNotVeryEffectiveAgainst :Rock,
+        :Steel .
+
+:Electric a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Electric"@en ;
+    :hasNoEffectOn :Ground ;
+    :isNotVeryEffectiveAgainst :Dragon,
+        :Electric,
+        :Grass ;
+    :isSuperEffectiveAgainst :Flying,
+        :Water .
+
+:Ice a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Ice"@en ;
+    :isNotVeryEffectiveAgainst :Fire,
+        :Ice,
+        :Steel,
+        :Water ;
+    :isSuperEffectiveAgainst :Dragon,
+        :Flying,
+        :Grass,
+        :Ground .
+
+:Psychic a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Psychic"@en ;
+    :hasNoEffectOn :Dark ;
+    :isNotVeryEffectiveAgainst :Psychic,
+        :Steel ;
+    :isSuperEffectiveAgainst :Fighting,
+        :Poison .
+
+:Bug a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Bug"@en ;
+    :isNotVeryEffectiveAgainst :Fairy,
+        :Fighting,
+        :Fire,
+        :Flying,
+        :Ghost,
+        :Poison,
+        :Steel ;
+    :isSuperEffectiveAgainst :Dark,
+        :Grass,
+        :Psychic .
+
+:Dark a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Dark"@en ;
+    :isNotVeryEffectiveAgainst :Dark,
+        :Fairy,
+        :Fighting ;
+    :isSuperEffectiveAgainst :Ghost,
+        :Psychic .
+
+:Fairy a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Fairy"@en ;
+    :isNotVeryEffectiveAgainst :Fire,
+        :Poison,
+        :Steel ;
+    :isSuperEffectiveAgainst :Dark,
+        :Dragon,
+        :Fighting .
+
+:Fighting a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Fighting"@en ;
+    :hasNoEffectOn :Ghost ;
+    :isNotVeryEffectiveAgainst :Bug,
+        :Fairy,
+        :Flying,
+        :Poison,
+        :Psychic ;
+    :isSuperEffectiveAgainst :Dark,
+        :Ice,
+        :Normal,
+        :Rock,
+        :Steel .
+
+:Ghost a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Ghost"@en ;
+    :hasNoEffectOn :Normal ;
+    :isNotVeryEffectiveAgainst :Dark ;
+    :isSuperEffectiveAgainst :Ghost,
+        :Psychic .
+
+:Ground a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Ground"@en ;
+    :hasNoEffectOn :Flying ;
+    :isNotVeryEffectiveAgainst :Bug,
+        :Grass ;
+    :isSuperEffectiveAgainst :Electric,
+        :Fire,
+        :Poison,
+        :Rock,
+        :Steel .
+
+:Water a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Water"@en ;
+    :isNotVeryEffectiveAgainst :Dragon,
+        :Grass,
+        :Water ;
+    :isSuperEffectiveAgainst :Fire,
+        :Ground,
+        :Rock .
+
+:Dragon a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Dragon"@en ;
+    :hasNoEffectOn :Fairy ;
+    :isNotVeryEffectiveAgainst :Steel ;
+    :isSuperEffectiveAgainst :Dragon .
+
+:Flying a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Flying"@en ;
+    :isNotVeryEffectiveAgainst :Electric,
+        :Rock,
+        :Steel ;
+    :isSuperEffectiveAgainst :Bug,
+        :Fighting,
+        :Grass .
+
+:Poison a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Poison"@en ;
+    :hasNoEffectOn :Steel ;
+    :isNotVeryEffectiveAgainst :Ghost,
+        :Ground,
+        :Poison,
+        :Rock ;
+    :isSuperEffectiveAgainst :Fairy,
+        :Grass .
+
+:Fire a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Fire"@en ;
+    :isNotVeryEffectiveAgainst :Dragon,
+        :Fire,
+        :Rock,
+        :Water ;
+    :isSuperEffectiveAgainst :Bug,
+        :Grass,
+        :Ice,
+        :Steel .
+
+:Grass a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Grass"@en ;
+    :isNotVeryEffectiveAgainst :Bug,
+        :Dragon,
+        :Fire,
+        :Flying,
+        :Grass,
+        :Poison,
+        :Steel ;
+    :isSuperEffectiveAgainst :Ground,
+        :Rock,
+        :Water .
+
+:Rock a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Rock"@en ;
+    :isNotVeryEffectiveAgainst :Fighting,
+        :Ground,
+        :Steel ;
+    :isSuperEffectiveAgainst :Bug,
+        :Fire,
+        :Flying,
+        :Ice .
+
+:Steel a :Type,
+        owl:NamedIndividual ;
+    rdfs:label "Steel"@en ;
+    :isNotVeryEffectiveAgainst :Electric,
+        :Fire,
+        :Steel,
+        :Water ;
+    :isSuperEffectiveAgainst :Fairy,
+        :Ice,
+        :Rock .
+
